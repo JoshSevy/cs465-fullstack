@@ -47,6 +47,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+
 // Enable CORS for admin app
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', 'http://localhost:4200'); // Allow requests from the admin app
@@ -67,7 +68,6 @@ app.use('/users', usersRouter);
 
 // API route
 app.use('/api', apiRouter);
-
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
