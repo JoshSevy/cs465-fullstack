@@ -32,10 +32,6 @@ describe('AddTrip', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should initialize all required form controls', () => {
     expect(component.addForm).toBeTruthy();
     expect(Object.keys(component.addForm.controls)).toEqual([

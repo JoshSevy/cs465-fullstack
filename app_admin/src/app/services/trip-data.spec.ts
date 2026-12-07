@@ -1,7 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { AuthResponse } from '../models/auth-response';
 import { Trip } from '../models/trip';
+import { User } from '../models/user';
 import { TripData } from './trip-data';
 
 describe('TripData', () => {
@@ -18,6 +20,8 @@ describe('TripData', () => {
     image: 'reef1.jpg',
     description: 'Explore the coral gardens at Gale Reef.'
   };
+  const user: User = { name: 'Test User', email: 'test@example.com' };
+  const authResponse: AuthResponse = { token: 'test-jwt-token' };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -32,10 +36,6 @@ describe('TripData', () => {
 
   afterEach(() => {
     httpTesting.verify();
-  });
-
-  it('should be created', () => {
-    expect(service).toBeTruthy();
   });
 
   it('should retrieve all scuba trips', () => {
@@ -87,4 +87,41 @@ describe('TripData', () => {
 
     expect(response).toEqual(galeReef);
   });
+
+  it('should log in a user', () => {
+    let response: AuthResponse | undefined;
+    service.login(user, 'password').subscribe(value => response = value);
+
+    const request = httpTesting.expectOne(
+      'http://localhost:3000/api/login'
+    );
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({
+      name: user.name,
+      email: user.email,
+      password: 'password'
+    });
+    request.flush(authResponse);
+
+    expect(response).toEqual(authResponse);
+  });
+
+  it('should register a user', () => {
+    let response: AuthResponse | undefined;
+    service.register(user, 'password').subscribe(value => response = value);
+
+    const request = httpTesting.expectOne(
+      'http://localhost:3000/api/register'
+    );
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({
+      name: user.name,
+      email: user.email,
+      password: 'password'
+    });
+    request.flush(authResponse);
+
+    expect(response).toEqual(authResponse);
+  });
+
 });

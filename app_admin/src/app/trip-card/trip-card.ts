@@ -1,23 +1,27 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgIf } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { Trip } from '../models/trip';
+import { Authentication } from '../services/authentication';
 
 @Component({
   imports: [
-    CurrencyPipe
+    CurrencyPipe,
+    NgIf
   ],
-  selector: 'app-trip-card',
   standalone: true,
+  selector: 'app-trip-card',
   styleUrl: './trip-card.css',
   templateUrl: './trip-card.html',
 })
 export class TripCard {
   @Input('trip') trip!: Trip;
 
-  constructor(private router: Router) {
-  }
+  constructor(
+    private authenticationService: Authentication,
+    private router: Router
+  ) { }
 
   /**
    * Stores the trip code in local storage and navigates to the edit-trip page for editing the selected trip.
@@ -27,5 +31,9 @@ export class TripCard {
     localStorage.removeItem('tripCode');
     localStorage.setItem('tripCode', trip.code);
     void this.router.navigate([ 'edit-trip' ]);
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 }

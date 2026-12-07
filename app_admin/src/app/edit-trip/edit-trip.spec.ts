@@ -49,10 +49,6 @@ describe('EditTrip', () => {
 
   afterEach(() => localStorage.clear());
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should retrieve the trip and populate the form', () => {
     expect(tripData.getTrip).toHaveBeenCalledWith('DAWR210315');
     expect(component.editForm.getRawValue()).toMatchObject({

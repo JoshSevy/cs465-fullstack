@@ -104,13 +104,14 @@ const tripsUpdateTrip = async(req, res) => {
         )
         .exec();
 
-    if(!q)
-    { // Database returned no data
+    if(!q) {
+        // Database returned no data
         return res
             .status(400)
             .json(err);
 
-    } else { // Return resulting updated trip
+    } else {
+        // Return resulting updated trip
         return res
             .status(201)
             .json(q);

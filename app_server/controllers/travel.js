@@ -6,9 +6,6 @@ const options = {
     }
 };
 
-// var fs = require('fs');
-// var trips = JSON.parse(fs.readFileSync('./data/trips.json', 'utf8'));
-
 /**
  * Controller for the travel page.
  * @param req
