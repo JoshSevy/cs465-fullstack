@@ -70,14 +70,11 @@ export class Authentication {
   // Login method that levrages the login method in tripDataService
   // Because that method returns an observable, we subscribe to the
   // result and only process when the Observable condition is satisfied
-  // Uncommment the two console.log messages for additional debugging
-  // information.
   public login(user: User, passwd: string): void {
     this.tripDataService.login(user, passwd)
       .subscribe({
         next: (value: any) => {
           if(value) {
-            console.log(value);
             this.authResp = value;
             this.saveToken(this.authResp.token);
           }
@@ -92,7 +89,6 @@ export class Authentication {
   // tripDataService
   // Because that method returns an observable, we subscribe to the
   // result and only process when the Observable condition is satisfied
-  // Uncomment the two console.log messages for additional debugging
   // information. Please Note: This method is nearly identical to the
   // login method because the behavior of the API logs a new user in
   // immediately upon registration
@@ -102,7 +98,6 @@ export class Authentication {
         next: (value: any) => {
           if(value)
           {
-            console.log(value);
             this.authResp = value;
             this.saveToken(this.authResp.token);
           }

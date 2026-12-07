@@ -33,10 +33,6 @@ describe('TripCard', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should render trip details', () => {
     expect(fixture.nativeElement.textContent).toContain("Claire's Reef");
     expect(fixture.nativeElement.textContent).toContain('Coral Sands, 5 stars');

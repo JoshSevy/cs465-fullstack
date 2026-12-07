@@ -63,10 +63,6 @@ describe('TripListing', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should load trips on initialization and render a card for each trip', () => {
     expect(tripData.getTrips).toHaveBeenCalledTimes(1);
     expect(component.trips).toEqual(trips);

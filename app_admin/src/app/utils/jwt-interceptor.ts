@@ -14,17 +14,10 @@ export class JwtInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler):
     Observable<HttpEvent<any>> {
-    let isAuthAPI: boolean;
-    // console.log('Interceptor::URL' + request.url);
-    if (request.url.startsWith('login') ||
-      request.url.startsWith('register')) {
-      isAuthAPI = true;
-    } else {
-      isAuthAPI = false;
-    }
+    const isAuthAPI = /(^|\/)(login|register)\/?$/.test(request.url);
 
     if (this.authenticationService.isLoggedIn() && !isAuthAPI) {
-      let token = this.authenticationService.getToken();
+      const token = this.authenticationService.getToken();
       // console.log(token);
       const authReq = request.clone({
         setHeaders: {
@@ -40,4 +33,3 @@ export class JwtInterceptor implements HttpInterceptor {
 export const authInterceptProvider: Provider =
   { provide: HTTP_INTERCEPTORS,
     useClass: JwtInterceptor, multi: true };
-

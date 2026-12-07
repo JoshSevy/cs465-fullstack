@@ -5,12 +5,23 @@ const router = express.Router();
 const authController = require('../controllers/authentication');
 const tripsController = require('../controllers/trips');
 
-// Method to authenticate our JWT
+/**
+ * Middleware to validate the JWT for protected API endpoints.
+ * @param req
+ * @param res
+ * @param next
+ * @returns {*}
+ */
 function authenticateJWT(req, res, next) {
-    // console.log('In Middleware');
-
     const authHeader = req.headers['authorization'];
     // console.log('Auth Header: ' + authHeader);
+
+    // Require an Authorization header for protected endpoints.
+    if (!authHeader) {
+        return res.status(401).json({
+            message: 'Authorization header is required.'
+        });
+    }
 
     if (authHeader == null) {
         console.log('Auth Header Required but NOT PRESENT!');
@@ -33,13 +44,19 @@ function authenticateJWT(req, res, next) {
 
     // console.log(process.env.JWT_SECRET);
     // console.log(jwt.decode(token));
-    const verified = jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
+    jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
         if (err) {
-            return res.sendStatus(401).json('Token Validation Error!');
+            return res.sendStatus(401).json({
+                message: 'Token Validation Error!'
+            });
         }
+
+        // Store the decoded JWT payload on the request.
         req.auth = verified;
+
+        // Continue only after successful authentication.
+        next();
     });
-    next();
 }
 
 router.route("/register").post(authController.register);

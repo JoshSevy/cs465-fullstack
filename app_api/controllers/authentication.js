@@ -3,7 +3,7 @@ const passport = require('passport');
 const User = require('../models/user');
 
 const register = async (req, res) => {
-    // Validate message to insure that all parameters are present
+    // Validate message to ensure that all parameters are present
     if (!req.body.name || !req.body.email || !req.body.password) {
         return res
             .status(400)
@@ -29,7 +29,7 @@ const register = async (req, res) => {
         const token = user.generateJwt();
         return res
             .status(200)
-            .json(token);
+            .json({ token });
     }
 };
 
