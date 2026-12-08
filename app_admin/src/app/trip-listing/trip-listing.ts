@@ -34,7 +34,6 @@ export class TripListing implements OnInit {
   }
 
   public ngOnInit(): void {
-    // console.log('ngOnInit');
     this.getStuff();
   }
 
@@ -44,6 +43,24 @@ export class TripListing implements OnInit {
   public addTrip(): void {
     void this.router.navigate(['add-trip']);
   }
+
+  /**
+   * Deletes a trip by its code and refreshes the list of trips.
+   * @param {string} tripCode
+   */
+  public deleteTrip(tripCode: string): void {
+    this.tripData.deleteTrip(tripCode)
+      .subscribe({
+        next: () => {
+          this.message = `Trip with code ${tripCode} has been deleted.`;
+          this.getStuff(); // Refresh the list of trips after deletion
+        },
+        error: (error: any) => {
+          console.log('Error deleting trip: ' + error);
+        }
+      });
+  }
+
 
   /**
    * Retrieves the list of trips from the trip data service.
@@ -63,7 +80,6 @@ export class TripListing implements OnInit {
           } else {
             this.message = 'There are no trips retrieved from the database.';
           }
-          // console.log(this.message);
         },
         error: (error: any) => {
           console.log('Error: ' + error);

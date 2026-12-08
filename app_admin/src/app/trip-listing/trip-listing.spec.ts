@@ -8,7 +8,10 @@ import { TripListing } from './trip-listing';
 describe('TripListing', () => {
   let component: TripListing;
   let fixture: ComponentFixture<TripListing>;
-  let tripData: { getTrips: ReturnType<typeof vi.fn> };
+  let tripData: {
+    getTrips: ReturnType<typeof vi.fn>;
+    deleteTrip: ReturnType<typeof vi.fn>;
+  };
   let router: { navigate: ReturnType<typeof vi.fn> };
 
   const trips: Trip[] = [
@@ -38,7 +41,8 @@ describe('TripListing', () => {
 
   beforeEach(async () => {
     tripData = {
-      getTrips: vi.fn().mockReturnValue(of(trips))
+      getTrips: vi.fn().mockReturnValue(of(trips)),
+      deleteTrip: vi.fn().mockReturnValue(of(undefined))
     };
     router = {
       navigate: vi.fn().mockResolvedValue(true)
@@ -96,5 +100,31 @@ describe('TripListing', () => {
     component.addTrip();
 
     expect(router.navigate).toHaveBeenCalledWith(['add-trip']);
+  });
+
+  it('should delete a trip and refresh the list', async () => {
+    tripData.getTrips.mockReturnValueOnce(of([trips[1]]));
+
+    component.deleteTrip(trips[0].code);
+    await fixture.whenStable();
+
+    expect(tripData.deleteTrip).toHaveBeenCalledWith(trips[0].code);
+    expect(tripData.getTrips).toHaveBeenCalledTimes(2);
+    expect(component.trips).toEqual([trips[1]]);
+    expect(component.message).toBe('There are 1 trips available.');
+  });
+
+  it('should log an error and keep the list when trip deletion fails', async () => {
+    const error = new Error('Delete request failed');
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    tripData.deleteTrip.mockReturnValueOnce(throwError(() => error));
+
+    component.deleteTrip(trips[0].code);
+    await fixture.whenStable();
+
+    expect(consoleSpy).toHaveBeenCalledWith('Error deleting trip: ' + error);
+    expect(tripData.getTrips).toHaveBeenCalledTimes(1);
+    expect(component.trips).toEqual(trips);
+    consoleSpy.mockRestore();
   });
 });

@@ -74,6 +74,19 @@ describe('TripData', () => {
     expect(response).toEqual(galeReef);
   });
 
+  it('should delete a scuba trip by code', () => {
+    let response: void | undefined;
+    service.deleteTrip(galeReef.code).subscribe(value => response = value);
+
+    const request = httpTesting.expectOne(
+      'http://localhost:3000/api/trips/GALR210214'
+    );
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null);
+
+    expect(response).toBeNull();
+  });
+
   it('should update a scuba trip by code', () => {
     let response: Trip | undefined;
     service.updateTrip(galeReef).subscribe(value => response = value);

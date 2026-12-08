@@ -3,6 +3,9 @@
 </div>
 <div class="row">
   <div *ngFor="let trip of trips" class="col-md-4">
-    <app-trip-card [trip]="trip"></app-trip-card>
+    <app-trip-card
+      [trip]="trip"
+      (tripDeleted)="deleteTrip($event)"
+    ></app-trip-card>
   </div>
 </div>
