@@ -116,12 +116,38 @@ const tripsUpdateTrip = async(req, res) => {
             .status(201)
             .json(q);
     }
-// Uncomment the following line to show results of operation on the console
-// console.log(q);
 };
+
+/**
+ * DELETE /api/trips/:tripCode - Deletes a trip by tripCode
+ * Removes a trip from MongoDB using its tripCode.
+ */
+const tripsDeleteTrip = async (req, res) => {
+    try {
+        const q = await Model
+            .findOneAndDelete({
+                code: req.params.tripCode
+            })
+            .exec();
+
+        if (!q) {
+            return res.status(404).json({
+                message: 'Trip not found.'
+            });
+        }
+
+        return res.status(204).send();
+    } catch (err) {
+        return res.status(500).json({
+            message: "Unable to delete trip.",
+            error: err
+        })
+    }
+}
 
 module.exports = {
     tripsAddTrip,
+    tripsDeleteTrip,
     tripsFindByCode,
     tripsList,
     tripsUpdateTrip

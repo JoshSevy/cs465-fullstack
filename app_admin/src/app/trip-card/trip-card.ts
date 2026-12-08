@@ -1,5 +1,5 @@
 import { CurrencyPipe, NgIf } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { Trip } from '../models/trip';
@@ -17,11 +17,25 @@ import { Authentication } from '../services/authentication';
 })
 export class TripCard {
   @Input('trip') trip!: Trip;
+  @Output() tripDeleted = new EventEmitter<string>();
 
   constructor(
     private authenticationService: Authentication,
     private router: Router
   ) { }
+
+  /**
+   * Emits an event to delete the trip and confirms the action with the user.
+   * @param {Trip} trip
+   */
+  public deleteTrip(trip: Trip): void {
+    const confirmed = confirm(`Are you sure you want to delete the trip "${trip.name}"?`);
+
+    if (confirmed) {
+      this.tripDeleted.emit(trip.code);
+    }
+  }
+
 
   /**
    * Stores the trip code in local storage and navigates to the edit-trip page for editing the selected trip.
@@ -32,6 +46,8 @@ export class TripCard {
     localStorage.setItem('tripCode', trip.code);
     void this.router.navigate([ 'edit-trip' ]);
   }
+
+
 
   public isLoggedIn(): boolean {
     return this.authenticationService.isLoggedIn();
