@@ -46,7 +46,7 @@ function authenticateJWT(req, res, next) {
     // console.log(jwt.decode(token));
     jwt.verify(token, process.env.JWT_SECRET, (err, verified) => {
         if (err) {
-            return res.sendStatus(401).json({
+            return res.status(401).json({
                 message: 'Token Validation Error!'
             });
         }
