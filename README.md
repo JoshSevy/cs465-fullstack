@@ -100,7 +100,7 @@ cs465-fullstack/
 ```
 ### Software Design Document
 
-The [Software Design Document (SDD)](./docs/software-design-document.pdf)
+The [Software Design Document (SDD)](./docs/CS_465_Software_Design_Document.pdf)
 provides a more detailed overview of the Travlr Getaways application,
 including its architecture, design decisions, and implementation.
 
@@ -113,7 +113,7 @@ The document covers:
 - Angular administrative SPA
 - Application testing and validation
 
-[View Software Design Document (PDF)](./docs/software-design-document.pdf)
+[View Software Design Document (PDF)](./docs/CS_465_Software_Design_Document.pdf)
 
 ## Screenshots
 
