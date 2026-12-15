@@ -17,6 +17,9 @@ This project was developed as part of Southern New Hampshire University's CS 465
 - [Features](#features)
 - [Technology Stack](#technology-stack)
 - [Application Architecture](#application-architecture)
+  - [Repository Structure](#repository-structure)
+  - [Software Design Document](#software-design-document)
+- [Screenshots](#screenshots)
 - [Getting Started](#getting-started)
 - [Running the Application](#running-the-application)
 - [API Documentation](#api-documentation)
@@ -95,6 +98,98 @@ cs465-fullstack/
 ├── package.json
 └── README.md
 ```
+### Software Design Document
+
+The [Software Design Document (SDD)](./docs/software-design-document.pdf)
+provides a more detailed overview of the Travlr Getaways application,
+including its architecture, design decisions, and implementation.
+
+The document covers:
+
+- Executive summary and design constraints
+- Three-tier application architecture
+- UML component, sequence, and class diagrams
+- RESTful API endpoint specifications
+- Angular administrative SPA
+- Application testing and validation
+
+[View Software Design Document (PDF)](./docs/software-design-document.pdf)
+
+## Screenshots
+
+The following screenshots demonstrate the customer-facing website,
+administrative SPA, and authentication functionality.
+
+### Customer-Facing Website
+
+![Travlr Getaways Home Page](./docs/screenshots/customer/home.png)
+
+<details>
+<summary>View additional customer website screenshots</summary>
+
+#### Home Page
+
+![Home Page](./docs/screenshots/customer/home.png)
+
+#### Trip Listings
+
+![Trip Listings](./docs/screenshots/customer/trip-listing.png)
+
+#### Trip Details
+
+![Trip Details](./docs/screenshots/customer/trip-details.png)
+
+#### Rooms
+
+![Rooms](./docs/screenshots/customer/rooms.png)
+
+#### Meals
+
+![Meals](./docs/screenshots/customer/meals.png)
+
+#### News
+
+![News](./docs/screenshots/customer/news.png)
+
+#### Contact
+
+![Contact](./docs/screenshots/customer/contact.png)
+
+</details>
+
+### Administrative SPA
+
+![Administrative Dashboard](docs/screenshots/admin/dashboard.png)
+
+<details>
+<summary>View administrative functionality</summary>
+
+#### Add a Trip
+
+![Add Trip](./docs/screenshots/admin/add-trip.png)
+
+#### Edit a Trip
+
+![Edit Trip](./docs/screenshots/admin/edit-trip.png)
+
+#### Delete a Trip
+
+![Delete Trip](./docs/screenshots/admin/delete-trip.png)
+
+</details>
+
+<details>
+<summary>View authentication functionality</summary>
+
+#### Administrative Login
+
+![Login](./docs/screenshots/admin/login.png)
+
+#### Authenticated Dashboard
+
+![Authenticated Dashboard](./docs/screenshots/admin/authenticated-dashboard.png)
+
+</details>
 
 ## Getting Started
 
